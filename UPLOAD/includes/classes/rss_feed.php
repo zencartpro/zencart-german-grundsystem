@@ -3,10 +3,10 @@
  * Zen Cart German Spefific
  * @package rss feed
  * @copyright Copyright 2004-2008 Andrew Berezin eCommerce-Service.com
- * @copyright Portions Copyright 2003-2024 Zen Cart Development Team
+ * @copyright Portions Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license https://www.zen-cart-pro.at/license/3_0.txt GNU General Public License V3.0
- * @version $Id: rss_feed.php 2024-06-21 14:01:14 webchills $
+ * @version $Id: rss_feed.php 2026-12-08 11:56:14 webchills $
  */
 
 class rss_feed extends base {
@@ -371,9 +371,11 @@ class rss_feed extends base {
       clearstatcache();
       while ($zv_file = $za_dir->read()) {
         if (strpos($zv_file, 'rssfeed_') === 0) {
-          if ($time == false || (time() - filemtime(DIR_FS_RSSFEED_CACHE . '/' . $zv_file)) < $time) {
-            @unlink(DIR_FS_RSSFEED_CACHE . '/' . $zv_file);
-          }
+        // @filemtime: a parallel request may have deleted the file already (race) -> false
+        $zv_mtime = ($time == false) ? 0 : @filemtime(DIR_FS_RSSFEED_CACHE . '/' . $zv_file);
+        if ($zv_mtime !== false && ($time == false || (time() - $zv_mtime) < $time)) {
+        @unlink(DIR_FS_RSSFEED_CACHE . '/' . $zv_file);
+        } 
         }
       }
       $za_dir->close();
