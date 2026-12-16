@@ -6,7 +6,7 @@
  * Zen Cart German Version - www.zen-cart-pro.at
  * @copyright Portions Copyright 2003 osCommerce
  * @license https://www.zen-cart-pro.at/license/3_0.txt GNU General Public License V3.0
- * @version $Id: ot_group_pricing.php 2026-11-16 19:24:16Z webchills $
+ * @version $Id: ot_group_pricing.php 2026-12-16 11:24:16Z webchills $
  */
 
 class ot_group_pricing {
@@ -108,9 +108,8 @@ class ot_group_pricing {
       if ($order->info['total'] < 0) $order->info['total'] = 0;
       $order->info['tax'] = $order->info['tax'] - $tax;
         $this->output[] = [
-            'title' => $this->title . ':',
-            // &#8209; is a non-break-hyphen so displays with number
-            'text' => '&#8209;' . $currencies->format($od_amount['total'], true, $order->info['currency'], $order->info['currency_value']),
+            'title' => $this->title . ':',            
+            'text' => '-' . $currencies->format($od_amount['total'], true, $order->info['currency'], $order->info['currency_value']),
             'value' => $od_amount['total'],
         ];
     }
